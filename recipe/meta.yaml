@@ -1,5 +1,6 @@
 {% set name = "thucyd" %}
 {% set version = "1.0.0" %}
+{% set python_min = "3.12" %}
 
 package:
   name: "{{ name|lower }}"
@@ -12,14 +13,15 @@ source:
 build:
   number: 0
   noarch: python
-  script: "{{ PYTHON }} -m pip install . --no-deps --ignore-installed -vv "
+  script: "{{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv"
 
 requirements:
   host:
+    - hatchling
     - pip
     - python {{ python_min }}
   run:
-    - numpy >=1.23
+    - numpy
     - python >={{ python_min }}
 
 test:
